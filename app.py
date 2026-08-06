@@ -1,11 +1,7 @@
-from parser import extract_text_from_pdf
+from scorer import ask_groq
 
-resume_path = "resumes/mayur_resume.pdf"
+reply = ask_groq(
+    "Say hello in one sentence."
+)
 
-resume_text = extract_text_from_pdf(resume_path)
-
-print("=" * 80)
-print("EXTRACTED RESUME")
-print("=" * 80)
-
-print(resume_text)
+print(reply)
