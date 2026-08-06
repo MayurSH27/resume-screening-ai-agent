@@ -1,5 +1,9 @@
 from groq import Groq
-from config import GROQ_API_KEY
+from config import (
+    GROQ_API_KEY,
+    MODEL_NAME,
+    TEMPERATURE
+)
 from prompts import SYSTEM_PROMPT
 
 client = Groq(api_key=GROQ_API_KEY)
@@ -19,8 +23,8 @@ Resume
 """ 
 
     response = client.chat.completions.create(
-        model='llama-3.3-70b-versatile',
-        temperature=0,
+        model=MODEL_NAME,
+        temperature=TEMPERATURE,
         messages=[
             {
                 "role": "system",

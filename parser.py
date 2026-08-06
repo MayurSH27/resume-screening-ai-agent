@@ -1,8 +1,18 @@
 import fitz     #PyMuPDF
 
-def extract_text_from_pdf(pdf_path):
+def extract_text_from_pdf(pdf_path: str) -> str:
     """
-    Reads a PDF file and returns all extracted text.
+    Extract all text from a PDF.
+
+    Parameters
+    ----------
+    pdf_path : str
+        Path to PDF.
+
+    Returns
+    -------
+    str
+        Extracted text.
     """
 
     text = ""
@@ -18,5 +28,9 @@ def extract_text_from_pdf(pdf_path):
         return text
 
     except Exception as e:
-        print(f"Error reading PDF: {e}")
-        return None
+
+        print(f"Error reading {pdf_path}")
+
+        print(e)
+
+        return ""
