@@ -1,9 +1,11 @@
-from config import GROQ_API_KEY
+from parser import extract_text_from_pdf
 
-print("=" * 50)
-print("Resume Screening Agent")
-print("=" * 50)
+resume_path = "resumes/mayur_resume.pdf"
 
-print("Configuration loaded successfully.")
+resume_text = extract_text_from_pdf(resume_path)
 
-print(f"API Key begins with: {GROQ_API_KEY[:10]}...")
+print("=" * 80)
+print("EXTRACTED RESUME")
+print("=" * 80)
+
+print(resume_text)
