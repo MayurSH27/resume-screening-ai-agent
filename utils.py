@@ -1,6 +1,6 @@
 import os
 import json
-
+from tabulate import tabulate
 
 def get_resume_files(folder_path):
     """
@@ -35,3 +35,32 @@ def clean_json_response(response):
         response = response[:-3]
 
     return json.loads(response.strip())
+
+def display_results(results):
+    """
+    Display ranked candidates in a formatted table.
+    """
+
+    table = []
+
+    for rank, candidate in enumerate(results, start=1):
+
+        table.append([
+            rank,
+            candidate["candidate_name"],
+            candidate["overall_score"],
+            candidate["recommendation"]
+        ])
+
+    print("\n")
+
+    print(tabulate(
+        table,
+        headers=[
+            "Rank",
+            "Candidate",
+            "Score",
+            "Recommendation"
+        ],
+        tablefmt="grid"
+    ))

@@ -33,6 +33,14 @@ Example:
     "communication":0,
     "strengths":[],
     "weaknesses":[],
-    "recommendation":""
+    "recommendation":"Shortlist | Consider | Reject"
 }
+
+Recommendation Rules
+
+Score >= 85 → Shortlist
+
+Score between 70 and 84 → Consider
+
+Score < 70 → Reject
 """

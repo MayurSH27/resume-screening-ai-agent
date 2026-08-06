@@ -1,12 +1,27 @@
+from colorama import Fore
+from colorama import Style
+from colorama import init
+
+init(autoreset=True)
+
 import json
+import os
 
 from parser import extract_text_from_pdf
 from scorer import score_resume
 from utils import get_resume_files, clean_json_response
 from config import RESUME_FOLDER, JOB_DESCRIPTION_FILE
 
-# Read JD
+print("=" * 70)
 
+print(
+    Fore.CYAN +
+    "Resume Screening AI Agent"
+)
+
+print("=" * 70)
+
+# Read JD
 with open(
     JOB_DESCRIPTION_FILE,
     encoding="utf-8"
@@ -19,9 +34,14 @@ resume_files = get_resume_files(
 
 results = []
 
-for resume in resume_files:
+from tqdm import tqdm
 
-    print(f"\nProcessing: {resume}")
+for resume in tqdm(
+    resume_files,
+    desc="Processing Resumes"
+):
+
+    print(f"\nProcessing: {os.path.basename(resume)}")
 
     resume_text = extract_text_from_pdf(resume)
 
@@ -37,9 +57,12 @@ for resume in resume_files:
     except Exception:
         print("Invalid JSON received.")
 
-print("\nFinished Processing.")
+print(
+    Fore.GREEN +
+    "\nFinished Processing Successfully!\n"
+)
 
-print(results)
+# print(results)
 
 results.sort(
     key=lambda x: x["overall_score"],
@@ -65,10 +88,6 @@ export_csv(
 
 print("\nTop Candidates\n")
 
-for candidate in results:
+from utils import display_results
 
-    print(
-        candidate["candidate_name"],
-        candidate["overall_score"]
-    )
-
+display_results(results)
