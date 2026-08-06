@@ -1,0 +1,20 @@
+# Virtual Environment
+venv/
+
+# Environment Variables
+.env
+
+# Python Cache
+__pycache__/
+*.pyc
+
+# VS Code
+.vscode/
+
+# Generated Output
+output/
+logs/
+
+# Operating System
+.DS_Store
+Thumbs.db

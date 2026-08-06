@@ -1,0 +1,7 @@
+groq
+PyMuPDF
+pandas
+python-dotenv
+tabulate
+colorama
+tqdm
