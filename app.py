@@ -8,7 +8,6 @@ from colorama import init
 from logger import logger
 from parser import extract_text_from_pdf
 from scorer import score_resume
-from ats import calculate_ats_score
 
 from utils import (
     get_resume_files,
@@ -57,11 +56,6 @@ for resume in tqdm(
 
     resume_text = extract_text_from_pdf(resume)
 
-    ats_score, matched, missing = calculate_ats_score(
-        resume_text,
-        job_description
-    )
-
     response = score_resume(
         resume_text,
         job_description
@@ -69,9 +63,6 @@ for resume in tqdm(
 
     try:
         data = clean_json_response(response)
-        data["ats_score"] = ats_score
-        data["matched_skills"] = matched
-        data["missing_skills"] = missing
         results.append(data)
 
     except Exception:
