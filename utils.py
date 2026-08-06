@@ -66,3 +66,36 @@ def display_results(results):
         ],
         tablefmt="grid"
     ))
+
+def display_statistics(results):
+
+    if not results:
+        return
+
+    total = len(results)
+
+    scores = [
+        candidate["overall_score"]
+        for candidate in results
+    ]
+
+    average = sum(scores) / total
+    highest = max(scores)
+    lowest = min(scores)
+    best = max(
+        results,
+        key=lambda x: x["overall_score"]
+    )
+
+    print("\n")
+    print("=" * 50)
+    print("Processing Summary")
+    print("=" * 50)
+
+    print(f"Total Resumes : {total}")
+    print(f"Average Score : {average:.2f}")
+    print(f"Highest Score : {highest}")
+    print(f"Lowest Score  : {lowest}")
+    print(
+        f"Best Candidate: {best['candidate_name']}"
+    )

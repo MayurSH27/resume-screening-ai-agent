@@ -1,25 +1,35 @@
-from colorama import Fore
-from colorama import Style
-from colorama import init
-
-init(autoreset=True)
-
 import json
 import os
 
+from tqdm import tqdm
+from colorama import Fore
+from colorama import Style
+from colorama import init
+from logger import logger
 from parser import extract_text_from_pdf
 from scorer import score_resume
-from utils import get_resume_files, clean_json_response
-from config import RESUME_FOLDER, JOB_DESCRIPTION_FILE
 from ats import calculate_ats_score
 
-print("=" * 70)
+from utils import (
+    get_resume_files,
+    clean_json_response,
+    display_results,
+    display_statistics
+)
+from config import (
+    RESUME_FOLDER,
+    JOB_DESCRIPTION_FILE
+)
 
+
+init(autoreset=True)
+logger.info("Application Started")
+
+print("=" * 70)
 print(
     Fore.CYAN +
     "Resume Screening AI Agent"
 )
-
 print("=" * 70)
 
 # Read JD
@@ -35,12 +45,13 @@ resume_files = get_resume_files(
 
 results = []
 
-from tqdm import tqdm
-
 for resume in tqdm(
     resume_files,
     desc="Processing Resumes"
 ):
+    logger.info(
+        f"Processing {resume}"
+    )
 
     print(f"\nProcessing: {os.path.basename(resume)}")
 
@@ -71,6 +82,10 @@ print(
     "\nFinished Processing Successfully!\n"
 )
 
+logger.info(
+    f"Finished processing {resume}"
+)
+
 # print(results)
 
 results.sort(
@@ -97,6 +112,9 @@ export_csv(
 
 print("\nTop Candidates\n")
 
-from utils import display_results
-
 display_results(results)
+display_statistics(results)
+
+logger.info(
+    "Application Finished Successfully"
+)
