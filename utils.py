@@ -49,6 +49,7 @@ def display_results(results):
             rank,
             candidate["candidate_name"],
             candidate["overall_score"],
+            candidate["ats_score"],
             candidate["recommendation"]
         ])
 
@@ -59,7 +60,8 @@ def display_results(results):
         headers=[
             "Rank",
             "Candidate",
-            "Score",
+            "AI Score",
+            "ATS %"
             "Recommendation"
         ],
         tablefmt="grid"
